@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Refame — Instant Social Media Growth & SMM Panel</title>
+
+  <!-- SEO Optimization -->
+  <meta name="description" content="Refame SMM Panel - Instant Instagram, Facebook, YouTube, TikTok & X Growth Services with EasyPaisa, SadaPay & WhatsApp Checkout.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/favicon.ico">
+
+  <!-- Local Third-Party Libraries (100% Offline & GitHub Pages Compatible) -->
+  <link rel="stylesheet" href="assets/libs/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/libs/bootstrap-icons/bootstrap-icons.css">
+
+  <!-- Main Design System & Custom Stylesheet (Untouched) -->
+  <link rel="stylesheet" href="assets/css/main.css">
+
+  <!-- Scoped Storefront & Mobile Responsive Helpers -->
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* 5-Platform Selector Grid */
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.85rem;
+    }
+
+    .platform-card-btn {
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 1rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+      width: 100%;
+    }
+
+    .platform-card-btn:hover {
+      border-color: var(--brand-forest-medium);
+      transform: translateY(-2px);
+    }
+
+    .platform-card-btn .platform-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-lg);
+      background-color: var(--bs-body-bg);
+      color: var(--brand-forest-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      transition: all 0.22s ease;
+    }
+
+    .platform-card-btn .platform-name {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .platform-card-btn .platform-count {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted-green);
+    }
+
+    .platform-card-btn.active {
+      background-color: var(--brand-forest-dark);
+      border-color: var(--brand-forest-dark);
+      box-shadow: 0 10px 24px rgba(5, 28, 18, 0.16);
+    }
+
+    .platform-card-btn.active .platform-icon-box {
+      background-color: var(--brand-lime);
+      color: var(--brand-forest-dark);
+    }
+
+    .platform-card-btn.active .platform-name {
+      color: #FFFFFF;
+    }
+
+    .platform-card-btn.active .platform-count {
+      color: var(--brand-lime);
+    }
+
+    /* Quick Quantity Pills */
+    .qty-pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+    }
+
+    .btn-qty-pill {
+      background-color: var(--bs-body-bg);
+      border: 1px solid var(--border-light);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.38rem 0.75rem;
+      border-radius: 50rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-qty-pill:hover,
+    .btn-qty-pill.active {
+      background-color: var(--brand-forest-medium);
+      border-color: var(--brand-forest-medium);
+      color: #FFFFFF;
+    }
+
+    /* Currency Switcher Pill in Navbar */
+    .currency-toggle-wrap {
+      display: inline-flex;
+      align-items: center;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 50rem;
+      padding: 3px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-currency {
+      border: none;
+      background: transparent;
+      color: var(--text-muted-green);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.35rem 0.75rem;
+      border-radius: 50rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-currency.active {
+      background-color: var(--brand-forest-dark);
+      color: var(--brand-lime);
+    }
+
+    /* Live Price Box inside Calculator */
+    .price-display-box {
+      background-color: var(--brand-forest-dark);
+      color: #FFFFFF;
+      border-radius: var(--radius-xl);
+      padding: 1.25rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .price-display-amount {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--brand-lime);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    /* Payment Method Selectable Cards inside Checkout Modal */
+    .payment-method-card {
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 0.9rem 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background-color: #FFFFFF;
+    }
+
+    .payment-method-card:hover {
+      border-color: var(--brand-forest-medium);
+    }
+
+    .payment-method-card.selected {
+      border-color: var(--brand-forest-medium);
+      background-color: rgba(180, 241, 5, 0.08);
+    }
+
+    .account-copy-box {
+      background-color: var(--bs-body-bg);
+      border: 1px dashed rgba(7, 47, 31, 0.25);
+      border-radius: var(--radius-lg);
+      padding: 0.9rem 1rem;
+    }
+
+    /* Receipt Canvas Preview */
+    .receipt-preview-wrap {
+      background-color: var(--bs-body-bg);
+      border-radius: var(--radius-xl);
+      padding: 1rem;
+      text-align: center;
+      border: 1px solid var(--border-light);
+    }
+
+    .receipt-preview-wrap img {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Responsive Adjustments for Tablet & Mobile */
+    @media (max-width: 991.98px) {
+      .platform-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .main-wrapper {
+        padding: 1rem 0.9rem;
+      }
+
+      .navbar-custom {
+        margin-top: -1rem;
+        margin-left: -0.9rem;
+        margin-right: -0.9rem;
+        padding: 0.85rem 0.9rem;
+      }
+
+      .card {
+        padding: 1.25rem;
+        border-radius: var(--radius-xl);
+      }
+
+      .platform-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+
+      .platform-card-btn {
+        padding: 0.85rem 0.5rem;
+      }
+
+      .stat-value {
+        font-size: 1.65rem;
+      }
+
+      .price-display-amount {
+        font-size: 1.45rem;
+      }
+
+      .table-custom th,
+      .table-custom td {
+        padding: 0.75rem 0.85rem;
+        font-size: 0.82rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==========================================
+       START: Sidebar Component
+       ========================================== -->
+  <div class="sidebar-wrapper" id="sidebar">
+    <!-- Brand Logo / Identity -->
+    <a href="#top" class="sidebar-brand">
+      <i class="bi bi-asterisk"></i>
+      <span>Refame</span>
+    </a>
+
+    <!-- Navigation Menu -->
+    <div class="flex-grow-1 overflow-y-auto">
+      <!-- Group: Storefront -->
+      <div class="sidebar-menu-section">
+        <div class="sidebar-menu-title">Storefront</div>
+        <ul class="sidebar-menu-list">
+          <li class="sidebar-menu-item">
+            <a href="#order-section" class="sidebar-menu-link active" data-nav="order">
+              <i class="bi bi-lightning-charge-fill"></i>
+              <span>New Order</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="#services-section" class="sidebar-menu-link" data-nav="services">
+              <i class="bi bi-table"></i>
+              <span>Services & Rates</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="#" class="sidebar-menu-link" data-bs-toggle="modal" data-bs-target="#myOrdersModal">
+              <i class="bi bi-receipt-cutoff"></i>
+              <span>My Receipts</span>
+              <span class="sidebar-menu-badge" id="sidebar-order-count">0</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Group: Platforms -->
+      <div class="sidebar-menu-section">
+        <div class="sidebar-menu-title">Platforms</div>
+        <ul class="sidebar-menu-list">
+          <li class="sidebar-menu-item">
+            <a href="#order-section" class="sidebar-menu-link sidebar-platform-link" data-platform="Instagram">
+              <i class="bi bi-instagram"></i>
+              <span>Instagram</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="#order-section" class="sidebar-menu-link sidebar-platform-link" data-platform="Facebook">
+              <i class="bi bi-facebook"></i>
+              <span>Facebook</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="#order-section" class="sidebar-menu-link sidebar-platform-link" data-platform="YouTube">
+              <i class="bi bi-youtube"></i>
+              <span>YouTube</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="#order-section" class="sidebar-menu-link sidebar-platform-link" data-platform="TikTok">
+              <i class="bi bi-tiktok"></i>
+              <span>TikTok</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="#order-section" class="sidebar-menu-link sidebar-platform-link" data-platform="X">
+              <i class="bi bi-twitter-x"></i>
+              <span>X (Twitter)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Group: Support -->
+      <div class="sidebar-menu-section">
+        <div class="sidebar-menu-title">Support</div>
+        <ul class="sidebar-menu-list">
+          <li class="sidebar-menu-item">
+            <a href="#how-it-works" class="sidebar-menu-link">
+              <i class="bi bi-info-circle"></i>
+              <span>How It Works</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="#" class="sidebar-menu-link" id="sidebar-whatsapp-btn" target="_blank" rel="noopener">
+              <i class="bi bi-whatsapp"></i>
+              <span>WhatsApp Support</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Status Card in Sidebar -->
+    <div class="sidebar-profile">
+      <div class="item-icon-wrapper bg-forest-light text-lime" style="width:42px;height:42px;border-radius:12px;">
+        <i class="bi bi-headset"></i>
+      </div>
+      <div class="sidebar-profile-info">
+        <div class="sidebar-profile-name">24/7 Live Desk</div>
+        <div class="sidebar-profile-email">Avg. Start: 0–15 Mins</div>
+      </div>
+    </div>
+  </div>
+  <!-- ==========================================
+       END: Sidebar Component
+       ========================================== -->
+
+
+  <!-- ==========================================
+       START: Main Content Area
+       ========================================== -->
+  <div class="main-wrapper" id="top">
+
+    <!-- START: Top Navbar Component -->
+    <header class="navbar-custom">
+      <div class="navbar-left">
+        <!-- Desktop sidebar toggle -->
+        <button class="btn-desktop-toggle d-none d-xl-flex align-items-center justify-content-center me-2"
+          id="desktop-sidebar-toggle" aria-label="Minimize Sidebar">
+          <i class="bi bi-chevron-bar-left"></i>
+        </button>
+        <!-- Mobile sidebar toggle -->
+        <button class="sidebar-toggle-btn me-1" id="sidebar-toggle" aria-label="Toggle Navigation">
+          <i class="bi bi-list"></i>
+        </button>
+
+        <!-- Quick Order Shortcut -->
+        <a href="#order-section" class="btn-quick-action">
+          <i class="bi bi-plus-lg"></i>
+          <span>New Order</span>
+        </a>
+      </div>
+
+      <!-- Mid navbar: live service search pill -->
+      <div class="navbar-search-wrapper">
+        <input type="text" class="navbar-search-input" placeholder="Search Instagram, TikTok, YouTube services..."
+          id="navbar-service-search">
+        <button class="navbar-search-btn" type="button" aria-label="Search">
+          <i class="bi bi-search"></i>
+        </button>
+      </div>
+
+      <!-- Right actions: Currency Switcher + Recent Orders + Fullscreen -->
+      <div class="navbar-actions">
+        <!-- USD / PKR Toggle -->
+        <div class="currency-toggle-wrap" role="group" aria-label="Currency Switcher">
+          <button type="button" class="btn-currency active" data-currency="PKR" id="btn-curr-pkr">PKR</button>
+          <button type="button" class="btn-currency" data-currency="USD" id="btn-curr-usd">USD</button>
+        </div>
+
+        <!-- My Receipts Button -->
+        <button class="navbar-action-btn" type="button" data-bs-toggle="modal" data-bs-target="#myOrdersModal"
+          title="My Order Receipts" aria-label="My Order Receipts">
+          <i class="bi bi-receipt"></i>
+          <span class="navbar-action-badge d-none" id="navbar-orders-dot"></span>
+        </button>
+
+        <!-- Fullscreen Toggle (desktop) -->
+        <button class="navbar-action-btn d-none d-md-flex" type="button" aria-label="Toggle Fullscreen"
+          id="btn-fullscreen">
+          <i class="bi bi-arrows-fullscreen"></i>
+        </button>
+      </div>
+    </header>
+    <!-- END: Top Navbar Component -->
+
+    <!-- START: Storefront Header Banner -->
+    <div class="page-header mb-3">
+      <div>
+        <h1 class="page-title">Refame SMM Panel</h1>
+        <p class="page-subtitle">Instant social media growth — zero login required, instant PNG receipt & WhatsApp checkout.</p>
+      </div>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <span class="badge-table success">System Online • 24/7</span>
+      </div>
+    </div>
+    <!-- END: Storefront Header Banner -->
+
+    <!-- START: Top Info Cards Row -->
+    <div class="row g-3 g-md-4 mb-4">
+      <!-- Card 1: Dark Forest Hero Banner -->
+      <div class="col-lg-4 col-md-12">
+        <div class="card alert-green-card mb-0">
+          <div class="position-relative z-index-2">
+            <span class="alert-green-badge">Instant Delivery</span>
+            <div class="alert-green-date">No Password Needed • 100% Safe</div>
+            <div class="alert-green-text">Boost Followers, Likes & Views in Minutes</div>
+          </div>
+          <a href="#services-section" class="alert-green-link z-index-2">
+            <span>Browse All 22 Services</span>
+            <i class="bi bi-arrow-right"></i>
+          </a>
+
+          <!-- Geometric Lime Star -->
+          <svg class="alert-green-bg-shape" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(50,50)">
+              <rect x="-6" y="-45" width="12" height="90" rx="6" ry="6" fill="#B4F105" />
+              <rect x="-6" y="-45" width="12" height="90" rx="6" ry="6" fill="#B4F105" transform="rotate(60)" />
+              <rect x="-6" y="-45" width="12" height="90" rx="6" ry="6" fill="#B4F105" transform="rotate(120)" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Card 2: Starting Rate -->
+      <div class="col-lg-4 col-sm-6">
+        <div class="card card-stat mb-0 d-flex flex-column justify-content-between">
+          <div>
+            <div class="card-header mb-2">
+              <span class="stat-label mb-0">Rates Starting From</span>
+              <span class="item-icon-wrapper" style="width:36px;height:36px;font-size:1rem;">
+                <i class="bi bi-tag-fill"></i>
+              </span>
+            </div>
+            <div class="stat-value" id="stat-starting-rate">Rs. 14</div>
+          </div>
+          <div class="trend-badge trend-up">
+            <i class="bi bi-lightning-charge-fill"></i>
+            <span>Per 1,000 Views • Wholesale Pricing</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Payment & Receipt -->
+      <div class="col-lg-4 col-sm-6">
+        <div class="card card-stat mb-0 d-flex flex-column justify-content-between">
+          <div>
+            <div class="card-header mb-2">
+              <span class="stat-label mb-0">Easy Checkout</span>
+              <span class="item-icon-wrapper" style="width:36px;height:36px;font-size:1rem;">
+                <i class="bi bi-wallet2"></i>
+              </span>
+            </div>
+            <div class="stat-value" style="font-size:1.55rem;">EasyPaisa • SadaPay</div>
+          </div>
+          <div class="trend-badge trend-up">
+            <i class="bi bi-check-circle-fill"></i>
+            <span>Or Pay Directly on WhatsApp Chat</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- END: Top Info Cards Row -->
+
+    <!-- ==========================================
+         START: Step 1 — 5 Platform Cards
+         ========================================== -->
+    <section id="order-section" class="mb-4">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="card-title mb-0">1. Choose Platform</h2>
+        <span class="fs-xs text-muted-green fw-bold">Tap a network to load packages</span>
+      </div>
+
+      <div class="platform-grid" id="platform-cards-container">
+        <!-- Populated dynamically by refame.js -->
+      </div>
+    </section>
+
+    <!-- ==========================================
+         START: Step 2 — Live Order Calculator + Summary
+         ========================================== -->
+    <div class="row g-4 mb-4">
+      <!-- Left: Calculator Form -->
+      <div class="col-lg-8">
+        <div class="card mb-0 h-100">
+          <div class="card-header">
+            <h2 class="card-title">2. Configure Your Order</h2>
+            <span class="badge-table success" id="calc-platform-badge">Instagram</span>
+          </div>
+
+          <form id="orderCalculatorForm" novalidate>
+            <!-- Service Package Dropdown -->
+            <div class="mb-3">
+              <label for="service-select" class="form-label-custom">Select Service Package</label>
+              <select id="service-select" class="form-select-custom"></select>
+            </div>
+
+            <!-- Selected Service Info Alert -->
+            <div class="alert-custom alert-custom-primary mb-3" id="service-spec-box">
+              <i class="bi bi-shield-check alert-custom-icon"></i>
+              <div class="alert-custom-content">
+                <div class="fw-bold mb-1" id="spec-title">Service Specifications</div>
+                <div class="d-flex flex-wrap gap-3 fs-xs text-muted-green" id="spec-details">
+                  <!-- Dynamic specs -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Target Profile / Post Link -->
+            <div class="mb-3">
+              <label for="target-link" class="form-label-custom">Profile Username or Post / Video Link</label>
+              <div class="input-group-custom">
+                <span class="input-group-text-custom"><i class="bi bi-link-45deg"></i></span>
+                <input type="text" id="target-link" class="form-control-custom"
+                  placeholder="https://instagram.com/yourhandle or @username" required>
+              </div>
+              <span class="form-feedback-custom invalid-custom d-none" id="link-error">
+                Please enter a valid profile link or @username (make sure account is Public).
+              </span>
+            </div>
+
+            <!-- Quantity Input + Quick Pills -->
+            <div class="mb-4">
+              <div class="d-flex align-items-center justify-content-between">
+                <label for="order-quantity" class="form-label-custom mb-0">Quantity</label>
+                <span class="fs-xs text-muted-green fw-bold" id="qty-limits-label">Min: 100 • Max: 50,000</span>
+              </div>
+              <input type="number" id="order-quantity" class="form-control-custom mt-2" value="1000" min="10"
+                step="10" required>
+              <span class="form-feedback-custom invalid-custom d-none" id="qty-error">
+                Quantity must be within the allowed Min and Max range.
+              </span>
+
+              <!-- Touch-friendly Quick Quantity Pills -->
+              <div class="qty-pill-group" id="quick-qty-pills">
+                <button type="button" class="btn-qty-pill" data-qty="100">100</button>
+                <button type="button" class="btn-qty-pill" data-qty="500">500</button>
+                <button type="button" class="btn-qty-pill active" data-qty="1000">1,000</button>
+                <button type="button" class="btn-qty-pill" data-qty="2500">2,500</button>
+                <button type="button" class="btn-qty-pill" data-qty="5000">5,000</button>
+                <button type="button" class="btn-qty-pill" data-qty="10000">10,000</button>
+              </div>
+            </div>
+
+            <!-- Live Total Box + Checkout Button -->
+            <div class="price-display-box">
+              <div>
+                <div class="fs-xs text-sidebar-muted text-uppercase fw-bold mb-1">Total Payable Amount</div>
+                <div class="price-display-amount" id="calc-total-primary">Rs. 334</div>
+                <div class="fs-xs text-sidebar-muted mt-1" id="calc-total-secondary">≈ $1.20 USD</div>
+              </div>
+              <button type="submit" class="btn-custom btn-custom-secondary btn-custom-lg">
+                <span>Proceed to Checkout</span>
+                <i class="bi bi-arrow-right"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right: Live Order Summary & How It Works -->
+      <div class="col-lg-4" id="how-it-works">
+        <div class="d-flex flex-column gap-4 h-100">
+          <!-- Live Summary Card -->
+          <div class="card mb-0">
+            <div class="card-header mb-3">
+              <h2 class="card-title">Live Order Summary</h2>
+              <i class="bi bi-bag-check text-muted-green"></i>
+            </div>
+
+            <div class="custom-list">
+              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                <span class="text-muted-green fs-xs fw-bold">PLATFORM</span>
+                <span class="fw-bold text-main" id="summary-platform">Instagram</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-start py-2 border-bottom gap-2">
+                <span class="text-muted-green fs-xs fw-bold">SERVICE</span>
+                <span class="fw-bold text-main text-end" style="font-size:0.82rem;" id="summary-service">—</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                <span class="text-muted-green fs-xs fw-bold">RATE PER 1K</span>
+                <span class="fw-bold text-main" id="summary-rate">—</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                <span class="text-muted-green fs-xs fw-bold">QUANTITY</span>
+                <span class="fw-bold text-main" id="summary-qty">1,000</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-2">
+                <span class="fw-bold text-main">ESTIMATED TOTAL</span>
+                <span class="fw-bold" style="font-size:1.15rem;color:var(--brand-forest-medium);"
+                  id="summary-total">Rs. 334</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-Step Quick Guide Card -->
+          <div class="promo-banner-card mb-0 flex-grow-1" style="min-height:auto;">
+            <svg class="promo-banner-bg-shape" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(50,50)">
+                <rect x="-6" y="-45" width="12" height="90" rx="6" ry="6" fill="#B4F105" />
+                <rect x="-6" y="-45" width="12" height="90" rx="6" ry="6" fill="#B4F105" transform="rotate(60)" />
+                <rect x="-6" y="-45" width="12" height="90" rx="6" ry="6" fill="#B4F105" transform="rotate(120)" />
+              </g>
+            </svg>
+
+            <h3 class="promo-title" style="font-size:1.25rem;max-width:100%;">How Refame Works</h3>
+            <div class="d-flex flex-column gap-2 z-index-2" style="font-size:0.83rem;color:var(--brand-forest-dark);">
+              <div><strong>1. Pick Service:</strong> Choose platform, link & quantity.</div>
+              <div><strong>2. Pay or Chat:</strong> EasyPaisa, SadaPay, or pay directly on WhatsApp.</div>
+              <div><strong>3. Instant Receipt:</strong> Download your PNG slip & send on WhatsApp to start delivery.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         START: Step 3 — All Services & Price List Table
+         ========================================== -->
+    <section id="services-section">
+      <div class="table-card-custom">
+        <!-- Table Header Controls -->
+        <div class="table-header-control">
+          <div>
+            <h2 class="card-title mb-1">All Services & Price List</h2>
+            <p class="fs-xs text-muted-green mb-0">Click <strong>Order</strong> on any row to load it directly into the calculator.</p>
+          </div>
+
+          <div class="table-filter-group flex-wrap">
+            <!-- Table Search -->
+            <div class="table-search-box">
+              <i class="bi bi-search table-search-icon"></i>
+              <input type="text" class="table-search-input" id="table-service-search"
+                placeholder="Filter services...">
+            </div>
+
+            <!-- Platform Filter Dropdown -->
+            <select id="table-platform-filter" class="form-select-custom" style="width:auto;min-width:155px;">
+              <option value="ALL">All Platforms</option>
+              <option value="Instagram">Instagram</option>
+              <option value="Facebook">Facebook</option>
+              <option value="YouTube">YouTube</option>
+              <option value="TikTok">TikTok</option>
+              <option value="X">X (Twitter)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Responsive Table -->
+        <div class="table-responsive">
+          <table class="table-custom">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Platform</th>
+                <th>Service Package</th>
+                <th>Rate / 1,000</th>
+                <th>Min – Max</th>
+                <th>Avg. Start</th>
+                <th class="text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody id="services-table-body">
+              <!-- Populated dynamically by refame.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table Footer -->
+        <div class="table-footer-control">
+          <span class="table-pagination-info" id="table-count-info">Showing all services</span>
+          <span class="fs-xs text-muted-green fw-bold">All packages require Public profile/post links</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- START: Footer Component -->
+    <footer class="footer-custom">
+      <div class="footer-left">
+        <span class="footer-logo">
+          <i class="bi bi-asterisk"></i> Refame
+        </span>
+        <span class="footer-separator">|</span>
+        <span class="footer-copy">&copy; 2026 Refame Social Growth Store • Fast & Reliable SMM Services</span>
+      </div>
+      <div class="footer-right">
+        <ul class="footer-links">
+          <li><a href="#order-section" class="footer-link">New Order</a></li>
+          <li><a href="#services-section" class="footer-link">Price List</a></li>
+          <li><a href="#" class="footer-link" data-bs-toggle="modal" data-bs-target="#myOrdersModal">My Receipts</a></li>
+          <li><a href="#" class="footer-link">API & Panel <span class="status-dot"></span></a></li>
+        </ul>
+      </div>
+    </footer>
+    <!-- END: Footer Component -->
+
+  </div>
+  <!-- ==========================================
+       END: Main Content Area
+       ========================================== -->
+
+
+  <!-- ==========================================
+       MODAL 1: Checkout + Payment + PNG Receipt
+       ========================================== -->
+  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0" style="border-radius:var(--radius-xxl);overflow:hidden;">
+        <div class="modal-header border-0 px-4 pt-4 pb-2">
+          <div>
+            <h5 class="modal-title fw-bold" id="checkoutModalLabel">Complete Your Order</h5>
+            <p class="fs-xs text-muted-green mb-0">Choose payment method & generate your official Refame PNG receipt.</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body px-4 pb-4">
+          <!-- STEP 1: Payment Selection View -->
+          <div id="checkout-step-payment">
+            <!-- Order Quick Recap -->
+            <div class="alert-custom alert-custom-primary mb-3">
+              <i class="bi bi-bag-check-fill alert-custom-icon"></i>
+              <div class="alert-custom-content">
+                <div class="fw-bold" id="modal-recap-service">Instagram Followers</div>
+                <div class="fs-xs text-muted-green" id="modal-recap-meta">Qty: 1,000 • Total: Rs. 334 ($1.20)</div>
+              </div>
+            </div>
+
+            <label class="form-label-custom">Select Payment Method</label>
+            <div class="row g-2 mb-3">
+              <!-- Option 1: EasyPaisa -->
+              <div class="col-md-4">
+                <label class="payment-method-card selected d-flex align-items-center gap-2 w-100 h-100"
+                  for="pay-easypaisa">
+                  <input class="form-check-input-custom" type="radio" name="paymentMethod" id="pay-easypaisa"
+                    value="EasyPaisa" checked>
+                  <div>
+                    <div class="fw-bold text-main" style="font-size:0.875rem;">EasyPaisa</div>
+                    <div class="fs-xs text-muted-green">Instant Wallet Transfer</div>
+                  </div>
+                </label>
+              </div>
+
+              <!-- Option 2: SadaPay -->
+              <div class="col-md-4">
+                <label class="payment-method-card d-flex align-items-center gap-2 w-100 h-100" for="pay-sadapay">
+                  <input class="form-check-input-custom" type="radio" name="paymentMethod" id="pay-sadapay"
+                    value="SadaPay">
+                  <div>
+                    <div class="fw-bold text-main" style="font-size:0.875rem;">SadaPay</div>
+                    <div class="fs-xs text-muted-green">Bank / Wallet Transfer</div>
+                  </div>
+                </label>
+              </div>
+
+              <!-- Option 3: Pay on WhatsApp Chat -->
+              <div class="col-md-4">
+                <label class="payment-method-card d-flex align-items-center gap-2 w-100 h-100" for="pay-whatsapp">
+                  <input class="form-check-input-custom" type="radio" name="paymentMethod" id="pay-whatsapp"
+                    value="Pay on WhatsApp Chat">
+                  <div>
+                    <div class="fw-bold text-main" style="font-size:0.875rem;">WhatsApp Chat</div>
+                    <div class="fs-xs text-muted-green">Pay after confirmation</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Account Details Box (for EasyPaisa / SadaPay) -->
+            <div class="account-copy-box mb-3" id="wallet-details-box">
+              <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                <div>
+                  <span class="badge-table success mb-1" id="wallet-provider-label">EasyPaisa Account</span>
+                  <div class="fw-bold text-main" id="wallet-account-title">Refame Digital Services</div>
+                  <div class="fw-bold" style="font-size:1.1rem;color:var(--brand-forest-medium);"
+                    id="wallet-account-number">0300-0000000</div>
+                </div>
+                <button type="button" class="btn-custom btn-custom-light btn-custom-sm" id="btn-copy-account">
+                  <i class="bi bi-clipboard"></i>
+                  <span id="copy-btn-text">Copy Number</span>
+                </button>
+              </div>
+
+              <div class="mt-3">
+                <label for="payment-trx-id" class="form-label-custom fs-xs">Sender Name or Transaction ID (Optional)</label>
+                <input type="text" id="payment-trx-id" class="form-control-custom form-control-custom-sm"
+                  placeholder="e.g. Ali Raza / TID 94827163">
+              </div>
+            </div>
+
+            <!-- WhatsApp Chat Info Box (shown when WhatsApp option selected) -->
+            <div class="alert-custom alert-custom-success d-none mb-3" id="whatsapp-pay-note">
+              <i class="bi bi-whatsapp alert-custom-icon"></i>
+              <div class="alert-custom-content">
+                No advance payment needed right now. Generate your order receipt and send it to our WhatsApp team to pay via your preferred method.
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+              <button type="button" class="btn-custom btn-custom-light" data-bs-dismiss="modal">Cancel</button>
+              <button type="button" class="btn-custom btn-custom-primary" id="btn-generate-receipt">
+                <i class="bi bi-receipt"></i>
+                <span>Generate PNG Receipt</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2: Generated PNG Receipt & WhatsApp Send View -->
+          <div id="checkout-step-receipt" class="d-none">
+            <div class="alert-custom alert-custom-success mb-3">
+              <i class="bi bi-check-circle-fill alert-custom-icon"></i>
+              <div class="alert-custom-content">
+                <strong>Receipt Generated!</strong> Download the PNG slip below and send it to us on WhatsApp to start your order immediately.
+              </div>
+            </div>
+
+            <div class="receipt-preview-wrap mb-3">
+              <img id="receipt-png-preview" src="" alt="Refame Order Receipt">
+            </div>
+
+            <div class="row g-2">
+              <div class="col-sm-6">
+                <button type="button" class="btn-custom btn-custom-primary w-100" id="btn-download-png">
+                  <i class="bi bi-download"></i>
+                  <span>Download Receipt (PNG)</span>
+                </button>
+              </div>
+              <div class="col-sm-6">
+                <a href="#" target="_blank" rel="noopener" class="btn-custom btn-custom-secondary w-100"
+                  id="btn-send-whatsapp">
+                  <i class="bi bi-whatsapp"></i>
+                  <span>Send Order on WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="text-center mt-3">
+              <button type="button" class="btn btn-link fs-xs text-muted-green text-decoration-none fw-bold"
+                id="btn-back-to-payment">
+                <i class="bi bi-arrow-left"></i> Change Payment Method
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 2: Saved Local Order Receipts History
+       ========================================== -->
+  <div class="modal fade" id="myOrdersModal" tabindex="-1" aria-labelledby="myOrdersModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0" style="border-radius:var(--radius-xxl);overflow:hidden;">
+        <div class="modal-header border-0 px-4 pt-4 pb-2">
+          <div>
+            <h5 class="modal-title fw-bold" id="myOrdersModalLabel">My Order Receipts</h5>
+            <p class="fs-xs text-muted-green mb-0">Orders created on this device are saved here automatically.</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body px-4 pb-4" id="saved-orders-container">
+          <!-- Populated dynamically by refame.js -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Canvas used to render crisp PNG Receipt -->
+  <canvas id="receipt-canvas" width="760" height="920" class="d-none"></canvas>
+
+  <!-- Local Third-Party Libraries -->
+  <script src="assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Spark Admin Core Sidebar/Navbar JS (Untouched) -->
+  <script src="assets/js/dashboard.js"></script>
+
+  <!-- Refame Storefront, Live Calculator & PNG Receipt Engine -->
+  <script src="assets/js/refame.js"></script>
+</body>
+
+</html>
